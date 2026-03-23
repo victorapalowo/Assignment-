@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Design Courses | BrainStation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+      
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px; 
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1221;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            padding: 20px 0;
+            background-color: #0b1221;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            text-decoration: none;
+            z-index: 1001; 
+        }
+
+       
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #c5cbd3;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .btn-primary {
+            background-color: #0056d2;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: #fff;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+     
+        .hero {
+            padding: 60px 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .accent-line {
+            width: 45px;
+            height: 4px;
+            background-color: #f7b500;
+            margin-bottom: 30px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #d1d5db;
+            margin-bottom: 20px;
+            max-width: 520px;
+        }
+
+    
+        .hero-image {
+            position: relative;
+        }
+
+        .image-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .yellow-bracket {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 100px;
+            height: 100px;
+            border-top: 15px solid #f7b500;
+            border-right: 15px solid #f7b500;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+   
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+           
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background-color: #0b1221;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: 0.4s ease;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.5rem;
+                padding: 15px 0;
+            }
+
+            .hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+            .btn-primary {
+                display: none; 
+            }
+
+        
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: left;
+            }
+
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-image {
+                padding-right: 15px;
+            }
+
+            .yellow-bracket {
+                width: 70px;
+                height: 70px;
+                border-width: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f7b500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                BrainStation
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#">Bootcamps ▾</a>
+                <a href="#">Courses ▾</a>
+                <a href="#">Events</a>
+                <a href="#">Campuses ▾</a>
+                <a href="#">Enterprise ▾</a>
+                <a href="#">About ▾</a>
+            </nav>
+
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <a href="#" class="btn-primary">Get Started</a>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Web Design <br> Courses</h1>
+                <div class="accent-line"></div>
+                <p>
+                    Web design refers to the design, creation, and maintenance of websites. 
+                    The terms web design and web development are often used interchangeably, 
+                    however, web design typically refers to the front-end (client side) of a 
+                    website.
+                </p>
+                <p>
+                    Successful Web Designers typically have a strong understanding 
+                    of HTML, CSS, and JAVA, as well as UX design and UI design principles.
+                </p>
+            </div>
+            
+            <div class="hero-image">
+                <div class="image-wrapper">
+                    <div class="yellow-bracket"></div>
+                    <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="UI Designers working">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
